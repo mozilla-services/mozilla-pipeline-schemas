@@ -621,6 +621,24 @@
             "type": "RECORD"
           },
           {
+            "description": "The number of times a flow's entry event was recorded while no session\nwas active, so no instance of the flow could open. Labeled by flow name;\nthe labels are the flows the application registers.\n\nNot incremented for a disabled flow. This shows the size of the\nproblem, not a loss rate: it is sent in the metrics ping, on a different\nschedule from the events ping that carries tagged events and\n`glean.flow_end`, so it can't be used as a numerator against them.\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "key",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "value",
+                "type": "INT64"
+              }
+            ],
+            "mode": "REPEATED",
+            "name": "glean_flows_not_started",
+            "type": "RECORD"
+          },
+          {
             "description": "Counts the number of ping upload failures, by type of failure.\nThis includes failures for all ping types,\nthough the counts appear in the next successfully sent `metrics` ping.\n",
             "fields": [
               {
