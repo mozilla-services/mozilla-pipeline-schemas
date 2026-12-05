@@ -23220,6 +23220,24 @@
             "type": "RECORD"
           },
           {
+            "description": "Number of chunked HTTP/1.x responses, by whether any of their chunked framing lines ended with a bare LF instead of CRLF, and by whether they were sent through an HTTP or HTTPS proxy without CONNECT (\"proxied\") or not (\"direct\", which includes SOCKS proxies and CONNECT tunnels). A response is counted once: when the first bare LF is found, or when it reaches the end of its chunked body without one. Used to tell whether CRLF can be required on every connection.\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "key",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "value",
+                "type": "INT64"
+              }
+            ],
+            "mode": "REPEATED",
+            "name": "networking_http_chunked_line_endings",
+            "type": "RECORD"
+          },
+          {
             "description": "The number of times we see the IP address 0.0.0.0 or its IPv6 equivalent.\n",
             "fields": [
               {
@@ -24657,6 +24675,42 @@
             ],
             "mode": "REPEATED",
             "name": "sandbox_has_user_namespaces",
+            "type": "RECORD"
+          },
+          {
+            "description": "Number of attempts to launch a Windows sandboxed process that reach the sandbox broker's SpawnTarget, labeled by the kind of sandbox policy applied. Labels start with the process type, followed by the sandbox kind where the process type has more than one, for example \"utility.generic\".\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "key",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "value",
+                "type": "INT64"
+              }
+            ],
+            "mode": "REPEATED",
+            "name": "sandbox_launch_attempts",
+            "type": "RECORD"
+          },
+          {
+            "description": "Number of attempts to launch a Windows sandboxed process that reach the sandbox broker's SpawnTarget and fail, labeled the same way as launch_attempts.\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "key",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "value",
+                "type": "INT64"
+              }
+            ],
+            "mode": "REPEATED",
+            "name": "sandbox_launch_failures",
             "type": "RECORD"
           },
           {
