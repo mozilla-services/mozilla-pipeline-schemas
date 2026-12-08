@@ -28614,6 +28614,24 @@
             "type": "RECORD"
           },
           {
+            "description": "Counts web content writing text to the system clipboard that starts with a command commonly used in ClickFix attacks, labeled by the matching command. Leading whitespace is ignored, matching is ASCII case-insensitive, and the command must be followed by the end of the text or a character other than an ASCII letter, digit or underscore (so \"echoes\" does not count as echo). Writes are counted from navigator.clipboard.write(), navigator.clipboard.writeText(), document.execCommand(\"copy\"/\"cut\") called by content, and copy/cut events whose clipboardData was replaced by the page.\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "key",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "value",
+                "type": "INT64"
+              }
+            ],
+            "mode": "REPEATED",
+            "name": "security_clickfix_clipboard_write",
+            "type": "RECORD"
+          },
+          {
             "description": "Measures how many servers have requested a client authentication certificate (key: \"requested\") and how many times the user has opted to send one in response (key: \"sent\"). This metric was generated to correspond to the Legacy Telemetry scalar security.client_auth_cert_usage.\n",
             "fields": [
               {
@@ -28899,6 +28917,24 @@
             ],
             "mode": "REPEATED",
             "name": "smart_window_bookmarkbar",
+            "type": "RECORD"
+          },
+          {
+            "description": "Speculation Rules prefetch records affected by a per-document prefetch limit, counted once per record and limit. A record can be counted under more than one label, for instance when it is queued and later rejected.\nimmediate_budget_full: an immediate record was not fetched, because the document already had as many immediate prefetches, in flight or completed and not expired, as allowed. non_immediate_evicted: a completed non-immediate record was discarded to make room for a newer one. inflight_queued: a record had to wait, because the document already had as many prefetches in flight as allowed. total_bytes_exceeded: a record was not fetched, or its fetch was cancelled, because the document's prefetches had received as much data as allowed.\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "key",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "value",
+                "type": "INT64"
+              }
+            ],
+            "mode": "REPEATED",
+            "name": "speculation_rules_prefetch_limited",
             "type": "RECORD"
           },
           {
@@ -44326,7 +44362,7 @@
             "type": "RECORD"
           },
           {
-            "description": "Time a navigation spent in \"wait for a matching prefetch record\" before the PrefetchMatchWaiter resolved. Recorded once per waiter.\nmatched: an ongoing prefetch completed and matched the navigation URL. timed_out: dom.speculation_rules.wait_timeout_ms fired first. prefetch_unusable: every ongoing record became unable to satisfy the navigation, a non-2xx final status for instance, so the waiter gave up without using the full timeout.\nUsed to tune dom.speculation_rules.wait_timeout_ms (bug 2080290).\n",
+            "description": "Time a navigation spent in \"wait for a matching prefetch record\" before the PrefetchMatchWaiter resolved. Recorded once per waiter.\nmatched: an ongoing prefetch completed and matched the navigation URL. timed_out: the wait timeout fired first, either dom.speculation_rules.wait_timeout_immediate_ms or dom.speculation_rules.wait_timeout_non_immediate_ms. prefetch_unusable: every ongoing record became unable to satisfy the navigation, a non-2xx final status for instance, so the waiter gave up without using the full timeout.\nUsed to tune those timeouts (bug 2080290).\n",
             "fields": [
               {
                 "mode": "NULLABLE",
