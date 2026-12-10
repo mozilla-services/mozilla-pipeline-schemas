@@ -268,7 +268,7 @@
             "type": "BOOL"
           },
           {
-            "description": "Tracks if Windows Backup is enabled and configured to back up applications.\n",
+            "description": "Tracks if Windows Backup is enabled and configured to back up applications.\nFalse when the state cannot be detected, see `usage.windows_backup_error`.\n",
             "mode": "NULLABLE",
             "name": "usage_windows_backup_enabled",
             "type": "BOOL"
@@ -602,6 +602,12 @@
             "description": "The reason the usage-reporting ping was sent.\n",
             "mode": "NULLABLE",
             "name": "usage_reason",
+            "type": "STRING"
+          },
+          {
+            "description": "Why the Windows Backup state could not be detected. Only set when\ndetection fails. One of `key-missing` (the AppListBackup registry key\ndoes not exist), `value-missing` (the IsBackupEnabledAndMSAAttached\nvalue does not exist) or `read-failed` (reading the registry failed\nor the value is not a number).\n",
+            "mode": "NULLABLE",
+            "name": "usage_windows_backup_error",
             "type": "STRING"
           }
         ],
