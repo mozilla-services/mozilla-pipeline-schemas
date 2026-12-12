@@ -18167,6 +18167,36 @@
             "type": "RECORD"
           },
           {
+            "description": "Outcome of opening the Sqlite.sys.mjs connections returned by PlacesUtils, that are retried a few times on failure. Recorded at most once per connection per session, not recorded during shutdown.\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "key",
+                "type": "STRING"
+              },
+              {
+                "fields": [
+                  {
+                    "mode": "NULLABLE",
+                    "name": "key",
+                    "type": "STRING"
+                  },
+                  {
+                    "mode": "NULLABLE",
+                    "name": "value",
+                    "type": "INT64"
+                  }
+                ],
+                "mode": "REPEATED",
+                "name": "value",
+                "type": "RECORD"
+              }
+            ],
+            "mode": "REPEATED",
+            "name": "places_connection_open",
+            "type": "RECORD"
+          },
+          {
             "description": "Increments when a database corruption error (as defined by IsDatabaseCorruptionError) propagates during QuotaManager initialization with no recovery path, leaving all storage APIs (localStorage, IndexedDB, Cache API) broken until the next initialization attempt. This covers corruption that passes the initial storage.sqlite open and integrity checks but breaks subsequent operations such as schema upgrades, cache setup, or quota loading. Note in some cases we recover from corruption: this metric is here to record missing cases where we didn't recover. Labeled by the initialization context that failed and by the name of the propagated error, which tells apart real corruption (NS_ERROR_FILE_CORRUPTED) from I/O errors (NS_ERROR_STORAGE_IOERR), which are often transient. See bug 2090041.\n",
             "fields": [
               {
