@@ -715,6 +715,12 @@
             "type": "BOOL"
           },
           {
+            "description": "Whether the set of installed font file paths, used to validate font file access by sandboxed processes on Windows, has been successfully built. Set to false when the set is enabled and to true after the first successful build. Not set if the set is not enabled.\n",
+            "mode": "NULLABLE",
+            "name": "fontlist_font_path_set_built",
+            "type": "BOOL"
+          },
+          {
             "description": "A boolean sent once per session to represent whether the formautofill is available in the build This metric was generated to correspond to the Legacy Telemetry scalar formautofill.availability.\n",
             "mode": "NULLABLE",
             "name": "formautofill_availability",
@@ -1096,6 +1102,18 @@
             "description": "Whether the in-memory total temporary storage usage tracked by the quota manager went negative at least once during this session. False means the quota manager was initialized and no underflow was seen.\n",
             "mode": "NULLABLE",
             "name": "quotamanager_had_temporary_storage_usage_underflow",
+            "type": "BOOL"
+          },
+          {
+            "description": "Set to true the first time the Windows sandbox broker allows access to a\nfont file, because it is in the set of installed font file paths.\nFont files in the standard system and per-user Fonts directories are\nallowed by other rules and are not counted. Not set otherwise.\n",
+            "mode": "NULLABLE",
+            "name": "sandbox_font_file_allowed",
+            "type": "BOOL"
+          },
+          {
+            "description": "Set to true the first time the Windows sandbox broker denies access to a\npath with a font file extension, because it is not in the set of\ninstalled font file paths, including after waiting for the set to be\nrebuilt. Font files in the standard system and per-user Fonts directories\nare allowed by other rules and are not counted. Not set otherwise.\n",
+            "mode": "NULLABLE",
+            "name": "sandbox_font_file_denied",
             "type": "BOOL"
           },
           {
@@ -57945,6 +57963,72 @@
             ],
             "mode": "NULLABLE",
             "name": "fontlist_dwritefont_delayedinit_total",
+            "type": "RECORD"
+          },
+          {
+            "description": "Time spent successfully building the set of installed font file paths, used to validate font file access by sandboxed processes on Windows.\n",
+            "fields": [
+              {
+                "mode": "NULLABLE",
+                "name": "bucket_count",
+                "type": "INT64"
+              },
+              {
+                "description": "This was accidentally sent in the past and is now deprecated. See https://bugzilla.mozilla.org/show_bug.cgi?id=1799509#c5",
+                "mode": "NULLABLE",
+                "name": "count",
+                "type": "INT64"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "histogram_type",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "overflow",
+                "type": "INT64"
+              },
+              {
+                "mode": "REPEATED",
+                "name": "range",
+                "type": "FLOAT64"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "sum",
+                "type": "INT64"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "time_unit",
+                "type": "STRING"
+              },
+              {
+                "mode": "NULLABLE",
+                "name": "underflow",
+                "type": "INT64"
+              },
+              {
+                "fields": [
+                  {
+                    "mode": "NULLABLE",
+                    "name": "key",
+                    "type": "STRING"
+                  },
+                  {
+                    "mode": "NULLABLE",
+                    "name": "value",
+                    "type": "INT64"
+                  }
+                ],
+                "mode": "REPEATED",
+                "name": "values",
+                "type": "RECORD"
+              }
+            ],
+            "mode": "NULLABLE",
+            "name": "fontlist_font_path_set_build_time",
             "type": "RECORD"
           },
           {
